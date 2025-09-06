@@ -17,6 +17,14 @@ const schema = yup.object({
   company: yup.string(),
 });
 
+const defaultFormValues = {
+  name: "",
+  email: "",
+  phone: "",
+  address: "",
+  company: "",
+};
+
 export default function Form() {
   const { selectedUser, deselect } = useStore();
 
@@ -25,8 +33,11 @@ export default function Form() {
     register,
     setValue,
     handleSubmit,
-    formState: { errors },
-  } = useForm({ resolver: yupResolver(schema) });
+    formState: { errors, isDirty },
+  } = useForm({
+    resolver: yupResolver(schema),
+    defaultValues: defaultFormValues,
+  });
 
   useEffect(() => {
     if (selectedUser) {
@@ -39,7 +50,7 @@ export default function Form() {
     (e: SyntheticEvent) => {
       e.preventDefault();
       deselect();
-      reset();
+      reset(defaultFormValues, { keepDirty: false });
     },
     [deselect, reset]
   );
@@ -109,10 +120,20 @@ export default function Form() {
         {errors.company?.message}
 
         <div className={formActions}>
-          <button className={button({ visual: "secondary" })} onClick={onClick}>
-            Cancel
-          </button>
-          <button className={button({ visual: "primary" })} type="submit">
+          {isDirty && (
+            <button
+              className={button({ visual: "secondary" })}
+              onClick={onClick}
+            >
+              Cancel
+            </button>
+          )}
+
+          <button
+            disabled={!isDirty}
+            className={button({ visual: isDirty ? "primary" : "disabled" })}
+            type="submit"
+          >
             Save
           </button>
         </div>
@@ -158,6 +179,7 @@ const button = cva({
   variants: {
     visual: {
       primary: { backgroundColor: "#1b68b3", color: "white" },
+      disabled: { backgroundColor: "#1b68b3", color: "white", opacity: 0.3 },
       secondary: { backgroundColor: "#f7f7f7", color: "black" },
     },
   },
