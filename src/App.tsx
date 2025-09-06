@@ -2,15 +2,25 @@ import { flex, stack } from "../styled-system/patterns";
 import { Card } from "./components/Card";
 import Form from "./components/Form";
 import { dummy_users } from "./constants/dummy_users";
-import type { User } from "./constants/dummy_users";
+import { useStore } from "./store";
+import type { User } from "./types";
 
 function App() {
+  const { selectedUser, selectUser } = useStore();
+
   return (
     <div className={splitScreen}>
       {/* Left Column */}
       <div className={usersContainer}>
         {dummy_users.map((u: User) => (
-          <Card key={u.id} name={u.name} email={u.email} imageSrc={u.photo} />
+          <Card
+            key={u.id}
+            name={u.name}
+            email={u.email}
+            imageSrc={u.photo}
+            selected={selectedUser?.id === u.id}
+            onClick={() => selectUser(u)}
+          />
         ))}
       </div>
 

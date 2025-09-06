@@ -1,15 +1,20 @@
-import { css } from "../../styled-system/css";
+import { css, cva } from "../../styled-system/css";
 import { circle, hstack } from "../../styled-system/patterns";
 
 interface ICardProps {
+  selected: boolean;
   name: string;
   email?: string;
   imageSrc?: string;
+  onClick: () => void;
 }
 
-export function Card({ name, email, imageSrc }: ICardProps) {
+export function Card({ selected, name, email, imageSrc, onClick }: ICardProps) {
   return (
-    <div className={cardContainer}>
+    <div
+      className={cardContainer({ visual: selected ? "selected" : "default" })}
+      onClick={onClick}
+    >
       <div className={hstack({ gap: 4 })}>
         <div className={circle({ size: 16, overflow: "hidden" })}>
           <img
@@ -19,16 +24,29 @@ export function Card({ name, email, imageSrc }: ICardProps) {
 
         <div className={css({ display: "none", md: { display: "block" } })}>
           <h2 className={css({ fontWeight: 600 })}>{name}</h2>
-          <p className={css({ color: "#7d7d7d" })}>{email}</p>
+          <p className={css({ color: selected ? "#e8e8e8" : "#7d7d7d" })}>
+            {email}
+          </p>
         </div>
       </div>
     </div>
   );
 }
 
-const cardContainer = css({
-  _hover: { backgroundColor: "#e8e8e8" },
-  paddingInline: 4,
-  paddingTop: 2,
-  paddingBottom: 2,
+const cardContainer = cva({
+  base: {
+    paddingTop: 2,
+    paddingBottom: 2,
+    paddingInline: 4,
+  },
+
+  variants: {
+    visual: {
+      default: {
+        color: "black",
+        _hover: { backgroundColor: "#e8e8e8" },
+      },
+      selected: { backgroundColor: "#1b68b3", color: "white" },
+    },
+  },
 });

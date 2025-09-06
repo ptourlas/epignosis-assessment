@@ -4,6 +4,8 @@ import { flex, stack } from "../../styled-system/patterns";
 import { css, cva } from "../../styled-system/css";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
+import { useStore } from "../store";
+import { useCallback, type SyntheticEvent } from "react";
 
 const schema = yup.object({
   name: yup.string().required(),
@@ -22,11 +24,23 @@ type Inputs = {
 };
 
 export default function Form() {
+  const { deselect } = useStore();
+
   const {
+    reset,
     register,
     handleSubmit,
     formState: { errors },
   } = useForm({ resolver: yupResolver(schema) });
+
+  const onClick = useCallback(
+    (e: SyntheticEvent) => {
+      e.preventDefault();
+      deselect();
+      reset();
+    },
+    [deselect, reset]
+  );
 
   const onSubmit: SubmitHandler<Inputs> = (data) => {
     console.log(data);
@@ -93,7 +107,9 @@ export default function Form() {
         {errors.company?.message}
 
         <div className={formActions}>
-          <button className={button({ visual: "secondary" })}>Cancel</button>
+          <button className={button({ visual: "secondary" })} onClick={onClick}>
+            Cancel
+          </button>
           <button className={button({ visual: "primary" })} type="submit">
             Save
           </button>

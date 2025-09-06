@@ -1,12 +1,4 @@
-export type User = {
-  id: string;
-  photo: string;
-  name: string;
-  company: string;
-  email: string;
-  phone: string;
-  address: string;
-};
+import type { User } from "../types";
 
 export const dummy_users: User[] = [
   {
