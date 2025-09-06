@@ -5,33 +5,35 @@ import { css, cva } from "../../styled-system/css";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { useStore } from "../store";
-import { useCallback, type SyntheticEvent } from "react";
+import { useCallback, useEffect, type SyntheticEvent } from "react";
+import type { FormInputs } from "../types";
+import { extractFormValues } from "../utils/extractFormValues";
 
 const schema = yup.object({
-  name: yup.string().required(),
-  email: yup.string().email(),
-  phone: yup.number().required(),
+  name: yup.string().required("Name is required!"),
+  email: yup.string(),
+  phone: yup.string().required("Phone is required!"),
   address: yup.string(),
   company: yup.string(),
 });
 
-type Inputs = {
-  name: string;
-  email?: string;
-  phone: number;
-  address?: string;
-  company?: string;
-};
-
 export default function Form() {
-  const { deselect } = useStore();
+  const { selectedUser, deselect } = useStore();
 
   const {
     reset,
     register,
+    setValue,
     handleSubmit,
     formState: { errors },
   } = useForm({ resolver: yupResolver(schema) });
+
+  useEffect(() => {
+    if (selectedUser) {
+      const keyVals = extractFormValues(selectedUser);
+      keyVals.forEach(([key, value]) => setValue(key, value));
+    }
+  }, [selectedUser, setValue]);
 
   const onClick = useCallback(
     (e: SyntheticEvent) => {
@@ -42,7 +44,7 @@ export default function Form() {
     [deselect, reset]
   );
 
-  const onSubmit: SubmitHandler<Inputs> = (data) => {
+  const onSubmit: SubmitHandler<FormInputs> = (data) => {
     console.log(data);
   };
 
