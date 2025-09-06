@@ -9,7 +9,7 @@ function App() {
           <img src="https://avatars.githubusercontent.com/u/46487703?v=4" />
         </div>
 
-        <div>
+        <div className={css({ display: "none", md: { display: "block" } })}>
           <h2 className={css({ fontWeight: 600 })}>Panos Tourlas</h2>
           <p className={css({ color: "#7d7d7d" })}>ptourlas@yopmail.com</p>
         </div>
