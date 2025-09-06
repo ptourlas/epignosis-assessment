@@ -1,7 +1,7 @@
 import { css, cva } from "../../styled-system/css";
 import { circle, hstack } from "../../styled-system/patterns";
 
-interface ICardProps {
+export interface ICardProps {
   selected: boolean;
   name: string;
   email?: string;
