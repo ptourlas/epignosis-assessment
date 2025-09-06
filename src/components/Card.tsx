@@ -3,13 +3,13 @@ import { circle, hstack } from "../../styled-system/patterns";
 
 interface ICardProps {
   name: string;
-  email: string;
+  email?: string;
   imageSrc?: string;
 }
 
 export function Card({ name, email, imageSrc }: ICardProps) {
   return (
-    <div className={css({ _hover: { backgroundColor: "#e8e8e8" } })}>
+    <div className={cardContainer}>
       <div className={hstack({ gap: 4 })}>
         <div className={circle({ size: 16, overflow: "hidden" })}>
           <img
@@ -25,3 +25,10 @@ export function Card({ name, email, imageSrc }: ICardProps) {
     </div>
   );
 }
+
+const cardContainer = css({
+  _hover: { backgroundColor: "#e8e8e8" },
+  paddingInline: 4,
+  paddingTop: 2,
+  paddingBottom: 2,
+});

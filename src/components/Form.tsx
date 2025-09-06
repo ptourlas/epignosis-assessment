@@ -105,8 +105,9 @@ export default function Form() {
 
 const form = flex({
   gap: 2,
-  paddingInline: 50,
-  width: "90%",
+  marginTop: 5,
+  width: "100%",
+  paddingInline: 2,
   direction: "column",
   justifyContent: "center",
 });
@@ -119,13 +120,14 @@ const formActions = stack({
 
 const label = css({
   color: "gray",
-  marginLeft: "1.5",
+  marginBottom: "-1",
 });
 
 const input = css({
   borderColor: "gray.200",
   borderWidth: "1px",
   padding: "2",
+  _focus: { borderColor: "blue.400", focusRing: "none" },
 });
 
 const button = cva({
