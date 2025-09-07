@@ -85,6 +85,7 @@ export default function Form() {
           Name
         </label>
         <input
+          aria-label="name"
           type="text"
           className={input}
           placeholder="Enter Name"
@@ -98,6 +99,7 @@ export default function Form() {
         </label>
         <input
           type="email"
+          aria-label="email"
           className={input}
           placeholder="Enter Email"
           {...register("email")}
@@ -110,6 +112,7 @@ export default function Form() {
         </label>
         <input
           type="tel"
+          aria-label="phone"
           className={input}
           placeholder="Enter Phone"
           {...register("phone")}
@@ -121,6 +124,7 @@ export default function Form() {
         </label>
         <input
           type="text"
+          aria-label="address"
           className={input}
           placeholder="Enter Address"
           {...register("address", { required: true })}
@@ -132,6 +136,7 @@ export default function Form() {
         </label>
         <input
           type="text"
+          aria-label="company"
           className={input}
           placeholder="Enter Company"
           {...register("company", { required: true })}
