@@ -53,9 +53,9 @@ export default function Form() {
     }
   }, [selectedUser, setValue]);
 
-  const onClick = useCallback(
-    (e: SyntheticEvent) => {
-      e.preventDefault();
+  const cleanupForm = useCallback(
+    (e?: SyntheticEvent) => {
+      e?.preventDefault();
       deselect();
       reset(defaultFormValues, { keepDirty: false });
     },
@@ -72,7 +72,10 @@ export default function Form() {
       updateUser(selectedUser?.id ?? "", formUpdates);
 
     */
-    updateUser(selectedUser?.id ?? "", data).then(() => refreshUsers());
+    updateUser(selectedUser?.id ?? "", data).then(() => {
+      refreshUsers();
+      cleanupForm();
+    });
   };
 
   return (
@@ -139,7 +142,7 @@ export default function Form() {
           {isDirty && (
             <button
               className={button({ visual: "secondary" })}
-              onClick={onClick}
+              onClick={cleanupForm}
             >
               Cancel
             </button>
