@@ -1,13 +1,18 @@
-import type { SubmitHandler } from "react-hook-form";
-import { useForm } from "react-hook-form";
-import { flex, stack } from "../../styled-system/patterns";
-import { css, cva } from "../../styled-system/css";
-import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
-import { useStore } from "../store";
 import { useCallback, useEffect, type SyntheticEvent } from "react";
-import type { FormInputs } from "../types";
+import { yupResolver } from "@hookform/resolvers/yup";
+// import { updatedDiff } from "deep-object-diff";
+import { useForm } from "react-hook-form";
+import * as yup from "yup";
+
 import { extractFormValues } from "../utils/extractFormValues";
+import { flex, stack } from "../../styled-system/patterns";
+import { reportAppError } from "../error/reportAppError";
+import { css, cva } from "../../styled-system/css";
+import { updateUser } from "../api/client";
+import { useStore } from "../store";
+
+import type { FormInputs } from "../types";
+import type { SubmitHandler } from "react-hook-form";
 
 const schema = yup.object({
   name: yup.string().required("Name is required!"),
@@ -56,7 +61,16 @@ export default function Form() {
   );
 
   const onSubmit: SubmitHandler<FormInputs> = (data) => {
-    console.log(data);
+    if (!selectedUser)
+      reportAppError(new Error("Form submitted without selected user!"));
+
+    /* IN CASE WE WANT TO SUBMIT ONLY THE DIFFED RESULT:
+
+      const formUpdates: FormInputs = updatedDiff(selectedUser ?? {}, data);
+      updateUser(selectedUser?.id ?? "", formUpdates);
+
+    */
+    updateUser(selectedUser?.id ?? "", data);
   };
 
   return (
