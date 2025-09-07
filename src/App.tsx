@@ -1,19 +1,16 @@
-import { useQuery } from "@tanstack/react-query";
-import { flex, stack } from "../styled-system/patterns";
-import { getAllUsers } from "./api/client";
-import { Card } from "./components/Card";
-import Form from "./components/Form";
-import { useStore } from "./store";
-import type { User } from "./types";
 import { dummyCardProps } from "./utils/dummyCardProps";
+import { flex, stack } from "../styled-system/patterns";
+import { useUsersQuery } from "./utils/useUsersQuery";
+import { Card } from "./components/Card";
+import { useStore } from "./store";
+
+import Form from "./components/Form";
+
+import type { User } from "./types";
 
 function App() {
   const { selectedUser, selectUser } = useStore();
-
-  const { data, isLoading } = useQuery({
-    queryKey: ["users"],
-    queryFn: getAllUsers,
-  });
+  const { data, isLoading } = useUsersQuery();
 
   return (
     <div className={splitScreen}>

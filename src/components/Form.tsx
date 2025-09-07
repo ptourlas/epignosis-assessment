@@ -7,6 +7,7 @@ import * as yup from "yup";
 import { extractFormValues } from "../utils/extractFormValues";
 import { flex, stack } from "../../styled-system/patterns";
 import { reportAppError } from "../error/reportAppError";
+import { useUsersQuery } from "../utils/useUsersQuery";
 import { css, cva } from "../../styled-system/css";
 import { updateUser } from "../api/client";
 import { useStore } from "../store";
@@ -32,6 +33,7 @@ const defaultFormValues = {
 
 export default function Form() {
   const { selectedUser, deselect } = useStore();
+  const { refreshUsers } = useUsersQuery();
 
   const {
     reset,
@@ -70,7 +72,7 @@ export default function Form() {
       updateUser(selectedUser?.id ?? "", formUpdates);
 
     */
-    updateUser(selectedUser?.id ?? "", data);
+    updateUser(selectedUser?.id ?? "", data).then(() => refreshUsers());
   };
 
   return (
